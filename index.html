@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <title>VoTex</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="VoTex home"><img class="brand-mark" src="./votex-logo.png" alt="VoTex premium V logo"><span id="brandName">VoTex</span></a>
+    <div class="topbar-right">
+      <span id="userLabel" class="user-label">Not signed in</span>
+      <button id="logoutBtn" class="button button-quiet hidden" type="button">Log out</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section id="authPanel" class="auth-layout">
+      <div class="hero">
+        <div class="eyebrow"><span class="pulse"></span> YOUR COMMUNITY, YOUR FILES</div>
+        <h1>Share what matters.<br><span>Find your people.</span></h1>
+        <p>Post updates, share useful files, and join conversations in one community space.</p>
+        <div class="hero-points">
+          <div><span>01</span> Share text, photos and documents</div>
+          <div><span>02</span> Discover files shared by others</div>
+          <div><span>03</span> Like and comment on posts</div>
+        </div>
+      </div>
+      <div class="auth-card panel">
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="loginTab" type="button">Log in</button>
+          <button class="auth-tab" id="signupTab" type="button">Create account</button>
+        </div>
+        <form id="authForm">
+          <h2 id="authTitle">Welcome back</h2>
+          <p id="authSubtitle" class="muted">Log in to your community account.</p>
+          <label id="nameField" class="field hidden">Display name
+            <input id="displayName" type="text" maxlength="40" autocomplete="name" placeholder="Your name">
+          </label>
+          <label class="field">Email address or phone number
+            <input id="email" type="text" autocomplete="username" required placeholder="you@example.com or +26097XXXXXXX">
+          </label>
+          <div id="phoneCodeField" class="field hidden">SMS verification code
+            <input id="phoneCode" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="Enter the 6-digit code">
+          </div>
+          <div id="recaptcha-container"></div>
+          <label class="field">Password
+            <input id="password" type="password" minlength="6" autocomplete="current-password" required placeholder="At least 6 characters">
+          </label>
+          <button id="authSubmit" class="button button-primary button-wide" type="submit">Log in</button>
+          <p id="authMessage" class="form-message" role="status"></p>
+        </form>
+        <p class="tiny muted">By joining, you agree to share responsibly. Do not upload files you do not have permission to distribute.</p>
+      </div>
+    </section>
+
+    <section id="appPanel" class="app-layout hidden">
+      <aside class="sidebar">
+        <div class="profile-mini">
+          <div class="avatar" id="sideAvatar">W</div>
+          <div><strong id="sideName">Member</strong><small id="sideEmail">Community member</small></div>
+        </div>
+        <nav class="side-nav">
+          <a class="nav-link active" href="#feed"><span>▦</span> Community feed</a>
+          <a class="nav-link" href="#composer"><span>＋</span> Create a post</a>
+          <a class="nav-link" href="#files"><span>↧</span> Shared files</a>
+          <a class="nav-link" href="#reels"><span>▶</span> Reels</a>
+          <a class="nav-link" href="#chat"><span>✉</span> Chat</a>
+        </nav>
+        <div class="sidebar-note"><strong>Be a good neighbor.</strong><p>Keep posts respectful and only share files that are safe and legal to distribute.</p></div>
+      </aside>
+
+      <section class="main-column">
+        <div class="welcome-row">
+          <div><div class="eyebrow">COMMUNITY SPACE</div><h1>Your feed</h1><p class="muted">The latest updates and shared resources.</p></div>
+          <div class="online-pill"><span class="pulse"></span> Public community</div>
+        </div>
+
+        <section id="composer" class="panel composer">
+          <div class="section-heading"><div class="avatar avatar-small" id="composerAvatar">W</div><div><h2>Create something</h2><p class="muted">Share an update or attach a file.</p></div></div>
+          <form id="postForm">
+            <textarea id="postText" maxlength="3000" placeholder="What's happening in your world? (Optional if you attach a file)"></textarea>
+            <div class="composer-bottom">
+              <label class="file-picker"><span>＋ Attach a file</span><input id="postFile" type="file"></label>
+              <span id="fileName" class="muted file-name">No file selected</span>
+              <button class="button button-primary" id="postSubmit" type="submit">Publish post</button>
+            </div>
+            <div class="upload-track hidden" id="uploadTrack"><div id="uploadProgress"></div></div>
+            <p id="postMessage" class="form-message" role="status"></p>
+          </form>
+        </section>
+
+        <div class="feed-heading" id="feed"><h2>Recent posts</h2><span class="muted">Newest first</span></div>
+        <div id="feedList" class="feed-list"><div class="empty-state">Loading the community feed…</div></div>
+
+        <section id="reels" class="feature-section">
+          <div class="feed-heading"><h2>▶ Reels</h2><span class="muted">Short community videos</span></div>
+          <div class="panel feature-panel">
+            <form id="reelForm" class="reel-form">
+              <label class="field">Caption <input id="reelCaption" type="text" maxlength="180" placeholder="Add a caption for your video"></label>
+              <label class="file-picker"><span>＋ Choose a video</span><input id="reelFile" type="file" accept="video/*"></label>
+              <span id="reelFileName" class="muted file-name">No video selected</span>
+              <button class="button button-primary" id="reelSubmit" type="submit">Upload Reel</button>
+              <p id="reelMessage" class="form-message" role="status"></p>
+              <div class="upload-track hidden" id="reelUploadTrack"><div id="reelUploadProgress"></div></div>
+            </form>
+          </div>
+          <div id="reelList" class="reel-grid"><div class="empty-state">Loading Reels…</div></div>
+        </section>
+
+        <section id="chat" class="feature-section">
+          <div class="feed-heading"><h2>✉ Chat & groups</h2><span class="muted">Private messages and group conversations</span></div>
+          <div class="panel social-tools">
+            <div class="pro-setting"><div><strong>Pro mode</strong><p id="proModeStatus" class="muted">Turn on Pro mode to let members follow you.</p></div><label class="toggle-wrap"><input id="proModeToggle" type="checkbox"> Enable</label></div>
+            <div class="social-grid">
+              <div><h3>Create a group chat</h3><form id="groupForm" class="group-form"><input id="groupName" maxlength="50" placeholder="Group name" required><button class="button button-primary" type="submit">Create group</button></form><p class="muted small-note">Maximum 300 members per group. Create a group, then use “Add to group” beside a member.</p><div id="groupList" class="chat-users"><div class="empty-state">Your groups will appear here.</div></div></div>
+              <div><h3>Friend requests</h3><div id="friendRequests" class="request-list">No pending friend requests.</div></div>
+            </div>
+          </div>
+          <div class="panel chat-panel">
+            <div class="chat-people"><h3>Members</h3><p class="muted small-note">Add friends, follow Pro members, or add people to your selected group.</p><div id="chatUsers" class="chat-users"><div class="empty-state">Loading members…</div></div></div>
+            <div class="chat-conversation">
+              <div id="chatHeader" class="chat-header">Choose a member to start chatting</div>
+              <div id="chatMessages" class="chat-messages"><div class="empty-state">Your private conversation will appear here.</div></div>
+              <form id="chatForm" class="chat-form"><input id="chatInput" maxlength="1000" placeholder="Write a message…" required disabled><button class="button button-primary" id="chatSend" type="submit" disabled>Send</button></form>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <aside class="rightbar" id="files">
+        <div class="panel right-card">
+          <div class="eyebrow">FILE EXCHANGE</div>
+          <h2>Share resources</h2>
+          <p class="muted">Documents, images, audio, video and archives can be attached to posts.</p>
+          <div class="file-types"><span>PDF</span><span>DOCX</span><span>ZIP</span><span>JPG</span><span>MP4</span></div>
+          <div class="storage-tip"><span>ⓘ</span><p>Maximum upload size: 25 MB per file. Large files may use your Firebase storage quota.</p></div>
+        </div>
+        <div class="panel right-card">
+          <div class="eyebrow">COMMUNITY GUIDELINES</div>
+          <h2>Share safely</h2>
+          <ul class="guidelines"><li>Never upload passwords or private records.</li><li>Respect copyright and other people's privacy.</li><li>Don't open unexpected or suspicious downloads.</li></ul>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="footer">VoTex</footer>
+  <div id="toast" class="toast" role="status"></div>
+
+  <template id="postTemplate">
+    <article class="panel post-card">
+      <div class="post-head">
+        <div class="avatar post-avatar">U</div>
+        <div class="post-author"><strong class="author-name">Community member</strong><small class="post-date">Just now</small></div>
+        <button class="delete-post hidden" type="button" title="Delete your post" aria-label="Delete post">×</button>
+      </div>
+      <p class="post-body"></p>
+      <div class="attachment hidden">
+        <div class="attachment-icon">↧</div>
+        <div class="attachment-info"><strong class="attachment-name">shared-file</strong><small class="attachment-size"></small></div>
+        <a class="button button-download" target="_blank" rel="noopener">Download</a>
+      </div>
+      <div class="post-actions">
+        <button class="like-button" type="button">♡ <span class="like-count">0</span> likes</button>
+        <span class="comment-count muted">0 comments</span>
+      </div>
+      <div class="comments"></div>
+      <form class="comment-form"><input class="comment-input" maxlength="500" placeholder="Write a comment…" required><button class="button button-small" type="submit">Send</button></form>
+    </article>
+  </template>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
