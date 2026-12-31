@@ -1,8 +1,14 @@
 
-// Vo.Teex Firebase Configuration
-// Official Firebase project: votex-t
+// ==========================================
+// Vo.Teex — Official Firebase Configuration
+// Firebase Project: votex-t
+// ==========================================
 
-import { initializeApp, getApp, getApps } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {
+  initializeApp,
+  getApp,
+  getApps
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 
 import {
   getAuth
@@ -12,8 +18,8 @@ import {
   getFirestore
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-// Original Vo.Teex Firebase configuration
-const firebaseConfig = {
+// Official Vo.Teex Firebase settings
+export const firebaseConfig = {
   apiKey: "AIzaSyA6TvvR4-hUJk2cidO0c7LfHDF_QVS_BKM",
   authDomain: "votex-t.firebaseapp.com",
   projectId: "votex-t",
@@ -28,16 +34,20 @@ export const firebaseApp = getApps().length
   ? getApp()
   : initializeApp(firebaseConfig);
 
-// Firebase services
+// Initialize Firebase services
 export const auth = getAuth(firebaseApp);
 export const db = getFirestore(firebaseApp);
 
-// Global access for existing Vo.Teex preview code
-window.VoTeexFirebase = {
-  firebaseApp,
-  auth,
-  db
-};
+// Make Firebase available to existing Vo.Teex browser code
+if (typeof window !== "undefined") {
+  window.VoTeexFirebase = {
+    firebaseApp,
+    auth,
+    db
+  };
+}
 
-console.info("Vo.Teex Firebase initialized:", firebaseApp.options.projectId);
-
+console.info(
+  "Vo.Teex Firebase connected to project:",
+  firebaseApp.options.projectId
+);
