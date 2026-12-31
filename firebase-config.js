@@ -5,7 +5,7 @@ import { getAuth } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-aut
 import { getFirestore } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 export const firebaseConfig = {
-  apiKey: "YOUR_VOTEX_T_API_KEY",
+  apiKey: apiKey: "AIzaSyA6TvvR4-hUJk2cidO0c7LfHDF_QVS_BKM",
   authDomain: "votex-t.firebaseapp.com",
   projectId: "votex-t",
   storageBucket: "votex-t.firebasestorage.app",
