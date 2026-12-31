@@ -5,13 +5,13 @@ import { getAuth } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-aut
 import { getFirestore } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 export const firebaseConfig = {
-  apiKey: "AIzaSyC-2K5MK2mLejUtLvSAH3QOoj6_Op3ML5U",
-  authDomain: "voteex-official-2026.firebaseapp.com",
-  projectId: "voteex-official-2026",
-  storageBucket: "voteex-official-2026.firebasestorage.app",
-  messagingSenderId: "1015136117898",
-  appId: "1:1015136117898:web:575cc92b5381ddf82a7973",
-  measurementId: "G-DDXGHEWDSC"
+  apiKey: "YOUR_VOTEX_T_API_KEY",
+  authDomain: "votex-t.firebaseapp.com",
+  projectId: "votex-t",
+  storageBucket: "votex-t.firebasestorage.app",
+  messagingSenderId: "1039468345419",
+  appId: "1:1039468345419:web:e59ee7a8743f26f32235ce",
+  measurementId: "G-QK43BE7B5D"
 };
 
 export const firebaseApp = initializeApp(firebaseConfig);
