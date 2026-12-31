@@ -1,11 +1,20 @@
-// Vo.Teex Firebase web configuration.
-// Firebase web API keys identify this web app; secure data with Firebase Security Rules.
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getAuth } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getFirestore } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-export const firebaseConfig = {
-  apiKey: apiKey: "AIzaSyA6TvvR4-hUJk2cidO0c7LfHDF_QVS_BKM",
+// Vo.Teex Firebase Configuration
+// Official Firebase project: votex-t
+
+import { initializeApp, getApp, getApps } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+
+import {
+  getAuth
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+import {
+  getFirestore
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+// Original Vo.Teex Firebase configuration
+const firebaseConfig = {
+  apiKey: "AIzaSyA6TvvR4-hUJk2cidO0c7LfHDF_QVS_BKM",
   authDomain: "votex-t.firebaseapp.com",
   projectId: "votex-t",
   storageBucket: "votex-t.firebasestorage.app",
@@ -14,10 +23,21 @@ export const firebaseConfig = {
   measurementId: "G-QK43BE7B5D"
 };
 
-export const firebaseApp = initializeApp(firebaseConfig);
+// Initialize Firebase only once
+export const firebaseApp = getApps().length
+  ? getApp()
+  : initializeApp(firebaseConfig);
+
+// Firebase services
 export const auth = getAuth(firebaseApp);
 export const db = getFirestore(firebaseApp);
 
-// Exposed for the current preview while remaining easy to import in future modules.
-window.VoTeexFirebase = { firebaseApp, auth, db };
-console.info("Vo.Teex Firebase SDK initialized.");
+// Global access for existing Vo.Teex preview code
+window.VoTeexFirebase = {
+  firebaseApp,
+  auth,
+  db
+};
+
+console.info("Vo.Teex Firebase initialized:", firebaseApp.options.projectId);
+
